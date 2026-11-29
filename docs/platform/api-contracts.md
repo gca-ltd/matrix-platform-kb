@@ -381,6 +381,16 @@ statuses, places, search_tokens, predicates[], radius, polygon, dash,
 
 Performance contract: [performance.md](performance.md) § Matrix MLS inventory.
 
+## Matrix MLS App DB — `listing-intake` edge function (`wckwfbbqiupvallmhqbu`)
+
+SSO JWT required (`verify_jwt: false` at the gateway; the function verifies the Matrix SSO token itself). Writes nothing to the database; returns AI output for the client to merge.
+
+| Mode | Request | Response | Notes |
+|---|---|---|---|
+| `parse_seller_lead` | `{ mode, text }` | `{ fields: { city, property_type, … } }` | Text-only seller lead parse (Add page, before files exist). |
+| `read_checklist` | `{ mode, entityType: 'seller_opportunity' \| 'listing' \| 'development', entityId, files: InFile[], notes: string[], text, attrs: { key, label, type, options? }[] }` | `{ fields: [{ field, value, confidence, source_file, page }], skipped: string[] }` | Reads PDFs (base64 ≤ 15 MB) and images (signed URLs) owned by `entityType`/`entityId`, plus notes and lead/MSA `text`. Attribute catalog comes from the client (`listingChecklist.ts`). Values are strings; the client coerces by type and merges into `x_checklist` with evidence. Unsupported mime types appear in `skipped`. |
+| (default file read) | `{ kind, entityId, files, notes }` | Studio suggestion object + `skipped` | Standalone Studio path; writes suggestions onto the intake row via the client. |
+
 ## Cross-Reference
 
 | For | See |
