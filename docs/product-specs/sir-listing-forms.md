@@ -11,6 +11,8 @@
 > See [property-field-mapping.md](../data-models/property-field-mapping.md) for the RESO ← SIR mapping.
 >
 > **Draft mandatory (30 Nov 2026):** a row blocks the Draft only when this workbook marks it with `*`.
+> The Draft UI shows those starred Seller Details rows plus any row Read with AI or the broker has filled;
+> empty optional groups stay hidden until something is recognised or added (search still finds the catalog).
 > That is the five Seller Details rows below. "Contact person if Seller is a Company" is mandatory only
 > when the seller is a company. The Draft shows this workbook, in its order, plus Identity and Listing type.
 > Identity holds the Listing ID; Source of contact is the Seller Details row. Name of the broker is the header Listing broker, not a Draft row. The seller is typed in Name of the Seller, Telephone and E-mail; those values are not
