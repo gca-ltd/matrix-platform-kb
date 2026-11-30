@@ -9,6 +9,13 @@
 > `x_checklist_submitted` on Send to review. Mapped to RESO DD / `x_sm_*` keys in
 > `matrix-mls` `src/lib/listingChecklist.ts`.
 > See [property-field-mapping.md](../data-models/property-field-mapping.md) for the RESO ← SIR mapping.
+>
+> **Draft mandatory (30 Nov 2026):** a row blocks the Draft only when this workbook marks it with `*`.
+> That is the five Seller Details rows below. "Contact person if Seller is a Company" is mandatory only
+> when the seller is a company. A typed seller is matched to an existing contact (email, phone in any
+> format, name in either order) and linked when the match is good. No match is a new contact, which the
+> broker confirms before it is created in Sales Automation. The Required column in later sections is the
+> older form reading and does not, by itself, block the Draft.
 
 ## Residential Sale Listing
 
@@ -18,7 +25,7 @@
 | Field | Required | Picklist Values |
 |-------|----------|----------------|
 | Name of the Seller (as per agreement) | Yes | — |
-| Contact person if Seller is a Company | No | — |
+| Contact person if Seller is a Company | Yes, only when the seller is a company | — |
 | Telephone | Yes | — |
 | E-mail | Yes | — |
 | Source of contact | Yes | Personal, Introducer, Company/CRM |
@@ -26,7 +33,7 @@
 | Preferred method of communication | No | — |
 | Keyholder/Representative in CY | No | — |
 | Telephone/email of keyholder | No | — |
-| Keys in the office (yes/no) | Yes | YES / NO |
+| Keys in the office (yes/no) | No | YES / NO |
 
 #### Section 2: Selling Details
 | Field | Required | Picklist Values | Website Visible |
