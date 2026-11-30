@@ -13,7 +13,7 @@
 > **Draft mandatory (30 Nov 2026):** a row blocks the Draft only when this workbook marks it with `*`.
 > That is the five Seller Details rows below. "Contact person if Seller is a Company" is mandatory only
 > when the seller is a company. The Draft shows this workbook, in its order, plus Identity and Listing type.
-> Lead source is on the Identity card. Name of the broker is the header Listing broker, not a Draft row. The seller is typed in Name of the Seller, Telephone and E-mail; those values are not
+> Identity holds the Listing ID; Source of contact is the Seller Details row. Name of the broker is the header Listing broker, not a Draft row. The seller is typed in Name of the Seller, Telephone and E-mail; those values are not
 > stored in MLS. A typed seller is matched to an existing contact (email, phone in any format, name in
 > either order) and linked when the match is good. No match is a new contact, which the broker confirms
 > before it is created in Sales Automation; preferred language is asked only in that confirmation.
