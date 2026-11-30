@@ -128,7 +128,7 @@ Saved answers from the older combined questions carry over: "says only land" YES
 - Every Artifacts file is classified (`title_deed`, `contract_of_sale`, `plans`, …, `supporting`, `media`).
 - Matching files are linked onto the required Document check list rows (same storage path; no copy). Extra or supporting files land under **Additional documents** (`doc_type = supporting:<media_id>`).
 - YES/NO answers (`title_deeds`, owner, reflects the property, mortgage, deposited contract) are filled as AI cells with evidence when the document shows those facts. A broker answer is never overwritten. The Legal reviewer still verifies every document in Review.
-- A **Property media** card after Property Technical Details holds photos and videos; Google Drive file/folder links (Anyone with the link) can be imported there and also during Read with AI.
+- **Link to photos** after Property Technical Details is one card: the workbook URL field plus photo/video upload and Google Drive import (Anyone with the link). Read with AI also imports Drive links from Artifacts.
 
 #### Section 5: Listing Agreement
 - Listing agreement signed (yes/no)
