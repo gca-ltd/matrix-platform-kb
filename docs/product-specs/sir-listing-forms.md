@@ -124,6 +124,12 @@ The Land Registry search certificate, the personal-prohibitions search and the e
 
 Saved answers from the older combined questions carry over: "says only land" YES is property check NO; "matches" YES is owner YES and property YES; "matches" NO is left unanswered so the broker answers the two checks separately.
 
+**Read with AI (Artifacts → Document check list)**
+- Every Artifacts file is classified (`title_deed`, `contract_of_sale`, `plans`, …, `supporting`, `media`).
+- Matching files are linked onto the required Document check list rows (same storage path; no copy). Extra or supporting files land under **Additional documents** (`doc_type = supporting:<media_id>`).
+- YES/NO answers (`title_deeds`, owner, reflects the property, mortgage, deposited contract) are filled as AI cells with evidence when the document shows those facts. A broker answer is never overwritten. The Legal reviewer still verifies every document in Review.
+- A **Property media** card after Property Technical Details holds photos and videos; Google Drive file/folder links (Anyone with the link) can be imported there and also during Read with AI.
+
 #### Section 5: Listing Agreement
 - Listing agreement signed (yes/no)
 
