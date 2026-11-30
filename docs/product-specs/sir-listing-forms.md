@@ -106,16 +106,16 @@ The workbook lists the same two paths on Apartment, House, Land and Multiple Apa
 **Apartment, House, Multiple Apartments — Title deeds available = yes**
 - Seller is the registered owner. NO adds Authority to sell (power of attorney, company resolution or estate papers).
 - Title Deed reflects the property correctly (not only land). NO adds Building Permit with approved plans, and Certificate of Final Approval (usually held by the seller's lawyer or the developer).
-- Always: Copy of Title Deed, Plans.
+- Always: Title Deed, Plans.
 
 **Apartment, House, Multiple Apartments — Title deeds available = no**
 - Contract of Sale deposited at the Land Registry. NO is a note to the broker (the seller's lawyer should deposit it); it does not add a document.
-- Copy of the Contract of Sale with all attachments, Copy of Title Deed to the land on which the property is built, Building Permit with approved plans, Certificate of Final Approval, Plans.
+- Contract of Sale with all attachments, Title Deed to the land on which the property is built, Building Permit with approved plans, Certificate of Final Approval, Plans.
 
 **Land**
 - Owner check only (no "reflects the property / only land" question; no Building Permit path from that check).
-- With deed: Copy of Title Deed, Plans (+ Authority / bank letter when those answers require them).
-- Without deed: Contract of Sale deposited question, Copy of the Contract of Sale with all attachments, Plans (+ bank letter when mortgaged).
+- With deed: Title Deed, Plans (+ Authority / bank letter when those answers require them).
+- Without deed: Contract of Sale deposited question, Contract of Sale with all attachments, Plans (+ bank letter when mortgaged).
 
 **Either path**
 - Mortgage or loan on the property. YES adds a bank letter on the mortgage.
