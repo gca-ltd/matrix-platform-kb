@@ -101,23 +101,28 @@
 
 #### Section 4: Document Checklist
 
-The workbook lists two paths. The Draft asks the Cyprus checks that decide which extra documents that path needs (Department of Lands and Surveys, "Basic Information before the Purchase of Immovable Property"; Sale of Immovable Property (Specific Performance) Law 81(I)/2011). This splits the workbook's one instruction — the deed reflects the property and is in the name of the client, and a deed that says only land needs the Building Permit and the Certificate of Final Approval — into an owner check and a building check.
+The workbook lists the same two paths on Apartment, House, Land and Multiple Apartments. The Draft keeps that structure and applies Cyprus checks that decide which extra documents each path needs (Department of Lands and Surveys, "Basic Information before the Purchase of Immovable Property"; Sale of Immovable Property (Specific Performance) Law 81(I)/2011). The workbook's one italic instruction — confirm the Title Deed reflects the property correctly and is in the name of the client; if it shows only land, request the Building Permit with approved plans and the Certificate of Final Approval — becomes an owner check and a property check on built forms.
 
-**Title deeds available = yes**
+**Apartment, House, Multiple Apartments — Title deeds available = yes**
 - Seller is the registered owner. NO adds Authority to sell (power of attorney, company resolution or estate papers).
-- Deed shows the building as it stands (not only land, no unregistered extension). NO adds Building Permit with approved plans, and Certificate of Final Approval.
+- Title Deed reflects the property correctly (not only land). NO adds Building Permit with approved plans, and Certificate of Final Approval (usually held by the seller's lawyer or the developer).
 - Always: Copy of Title Deed, Plans.
 
-**Title deeds available = no**
+**Apartment, House, Multiple Apartments — Title deeds available = no**
 - Contract of Sale deposited at the Land Registry. NO is a note to the broker (the seller's lawyer should deposit it); it does not add a document.
-- Copy of the Contract of Sale with all attachments, title deed of the land the property is built on, Building Permit with approved plans, Certificate of Final Approval (Requested from the developer if it is not issued yet), Plans.
+- Copy of the Contract of Sale with all attachments, Copy of Title Deed to the land on which the property is built, Building Permit with approved plans, Certificate of Final Approval, Plans.
+
+**Land**
+- Owner check only (no "reflects the property / only land" question; no Building Permit path from that check).
+- With deed: Copy of Title Deed, Plans (+ Authority / bank letter when those answers require them).
+- Without deed: Contract of Sale deposited question, Copy of the Contract of Sale with all attachments, Plans (+ bank letter when mortgaged).
 
 **Either path**
 - Mortgage or loan on the property. YES adds a bank letter on the mortgage.
 
 The Land Registry search certificate, the personal-prohibitions search and the energy performance certificate stay on the Review legal gate. They are not repeated here.
 
-Saved answers from the older combined questions carry over: "says only land" YES is building NO; "matches" YES is owner YES and building YES; "matches" NO is left unanswered so the broker answers the two checks separately.
+Saved answers from the older combined questions carry over: "says only land" YES is property check NO; "matches" YES is owner YES and property YES; "matches" NO is left unanswered so the broker answers the two checks separately.
 
 #### Section 5: Listing Agreement
 - Listing agreement signed (yes/no)
