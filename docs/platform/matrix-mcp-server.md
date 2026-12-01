@@ -22,9 +22,10 @@ The Supabase edge functions `mcp-server`, `mcp-oauth` and `mcp-admin`, and the
 | Repo | `gca-ltd/matrix-itsm` (`mcp/server`) |
 | URL | `https://intranet.sharpsir.group/itsm/mcp` |
 | Transport | Streamable HTTP |
-| Auth | `oauth_user` (PKCE, dynamic registration) and SSO token forward from ITSM and Digital Employees |
-| Tools | `itsm_whoami`, `itsm_create_ticket`, `itsm_list_tickets` (counts via `group_by`), `itsm_get_ticket`, `itsm_update_ticket` |
+| Auth | `oauth_user` (PKCE, dynamic registration), SSO token forward from ITSM and Digital Employees, and service API keys (`itsm_sk_…`) |
+| Tools | `itsm_whoami`, `itsm_create_ticket`, `itsm_list_tickets` (counts via `group_by`), `itsm_get_ticket`, `itsm_update_ticket`, `itsm_list_catalog`, `itsm_list_systems` |
 | Process | pm2 `matrix-itsm-mcp` on `127.0.0.1:3530` |
+| Attachments | Optional `attachments` on create/update: up to 5 images (PNG/JPEG/GIF/WebP) via allowlisted HTTPS URL (`ITSM_ATTACHMENT_URL_HOSTS`, default `humaticai.com`) or `content_base64` ≤ 1 MB. SSRF-safe download (DNS pin, private-IP block, ≤2 redirects, 15 s, streamed size cap). Magic-byte check + re-encode (EXIF stripped). Stored in private bucket `ticket-attachments` with sha256 dedupe. Response includes `attachments_result`. Per-key `allowAttachments` toggle. Internal-note files are hidden from requesters (`attachment_visible`). |
 
 Writes stay in this server, which is an exception to ADR-065 (MSA keeps writes on a separate edge function). The safety property is the same: the user's token under RLS, no service role.
 
