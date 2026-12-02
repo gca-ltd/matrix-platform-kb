@@ -342,9 +342,11 @@ All admin functions require `org_admin` or `system_admin` scope.
 | Method | `POST` |
 | Auth | Bearer Matrix SSO JWT **or** a trusted MCP service JWT (`principal_type=api_key`, `crud` includes `c`) verified against that issuer's JWKS |
 | `verify_jwt` | `false` |
-| Purpose | Resolve one employee email so an API-key agent can open a ticket for someone who has never signed into the target app |
+| Purpose | Resolve one employee email so an API-key agent can open a ticket for someone who has never signed into the target app; also returns that person's manager for approval routing |
 
 **Request**: `{ "email": "<work mailbox or alias>" }`
+
+Email must match `/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/` before any PostgREST filter is built (rejects characters that would break filter values).
 
 **Response** (`200`):
 ```json
@@ -353,14 +355,15 @@ All admin functions require `org_admin` or `system_admin` scope.
     "email": "alenti@sothebys-realty.hu",
     "name": "Adrienn Hogyes-Lenti",
     "sso_user_id": "<auth.users.id or null>",
-    "source": "sso"
+    "source": "sso",
+    "manager": { "email": "boss@sothebys-realty.hu", "name": "Boss Person" }
   }
 }
 ```
 
-`person` is `null` when there is no active match. Matching order: `auth.users` by email → active `ad_users` by `mail` / `userPrincipalName` / `proxyAddresses` → `auth.users` again by the directory primary mail (alias → SSO account). The returned `email` is always the primary mailbox.
+`person` is `null` when there is no active match. `manager` is `null` when the directory row has no `managerMail`. Matching order: `auth.users` by email → active `ad_users` by `mail` / `userPrincipalName` / `proxyAddresses` → `auth.users` again by the directory primary mail (alias → SSO account). The returned `email` is always the primary mailbox. Manager always comes from `ad_users` (`managerMail` / `managerDisplayName`), including on an SSO hit.
 
-Trusted MCP issuers default to the ITSM MCP host (`https://intranet.sharpsir.group/itsm/mcp` + its JWKS). Override with env `RESOLVE_PERSON_TRUSTED_ISSUERS` (JSON array of `{ issuer, jwks }`).
+Trusted MCP issuers default to the ITSM MCP host (`https://intranet.sharpsir.group/itsm/mcp` + its JWKS). Override with env `RESOLVE_PERSON_TRUSTED_ISSUERS` (JSON array of `{ issuer, jwks }`). A trusted MCP issuer skips the SSO JWT verification chain; JWKS is cached per issuer for the process lifetime.
 
 **Tenant**: an SSO user whose `tenant_id` differs from the caller's (`tenant_id` / `uoi`) returns `person: null` (same rule as `resolve-users`). `ad_users` has no tenant column — it is a single company directory.
 
