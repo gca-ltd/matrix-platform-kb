@@ -24,9 +24,9 @@
 > `switch-role`, `switch-tenant`, `mint-delegated-token`. The per-EF
 > "Token verification order" notes below are all instances of this one helper.
 >
-> Refactored onto the helper: `resolve-users`, `sso-member-roster-lint`,
-> `admin-tenants`, `oauth-userinfo`, `switch-tenant`, `switch-role`,
-> `mint-delegated-token`, and `_shared/admin.ts` (all `admin-*` EFs).
+> Refactored onto the helper: `resolve-users`, `resolve-person`,
+> `sso-member-roster-lint`, `admin-tenants`, `oauth-userinfo`, `switch-tenant`,
+> `switch-role`, `mint-delegated-token`, and `_shared/admin.ts` (all `admin-*` EFs).
 
 ## OAuth Flow Functions
 
@@ -331,7 +331,40 @@ All admin functions require `org_admin` or `system_admin` scope.
 | `admin-ad-users` | `GET` | Queries Azure AD directory with filtering |
 | `admin-microsoft-auth` | `POST` | Manages Microsoft Graph API tokens for AD integration |
 | `sso-token-exchange` | `POST` | Exchanges external tokens for SSO tokens |
+| `resolve-users` | `POST` | Batch `user_ids` → display info. SSO JWT. `verify_jwt: false`. |
+| `resolve-person` | `POST` | One work email (primary or alias) → person. SSO JWT or trusted MCP service JWT. `verify_jwt: false`. |
 | `sso-member-roster-lint` | `POST` | Daily lint: diffs SSO `auth.users` ↔ CDL `public.members` (by email) and persists a drift report. `verify_jwt: false`. |
+
+### `resolve-person`
+
+| Field | Value |
+|-------|-------|
+| Method | `POST` |
+| Auth | Bearer Matrix SSO JWT **or** a trusted MCP service JWT (`principal_type=api_key`, `crud` includes `c`) verified against that issuer's JWKS |
+| `verify_jwt` | `false` |
+| Purpose | Resolve one employee email so an API-key agent can open a ticket for someone who has never signed into the target app |
+
+**Request**: `{ "email": "<work mailbox or alias>" }`
+
+**Response** (`200`):
+```json
+{
+  "person": {
+    "email": "alenti@sothebys-realty.hu",
+    "name": "Adrienn Hogyes-Lenti",
+    "sso_user_id": "<auth.users.id or null>",
+    "source": "sso"
+  }
+}
+```
+
+`person` is `null` when there is no active match. Matching order: `auth.users` by email → active `ad_users` by `mail` / `userPrincipalName` / `proxyAddresses` → `auth.users` again by the directory primary mail (alias → SSO account). The returned `email` is always the primary mailbox.
+
+Trusted MCP issuers default to the ITSM MCP host (`https://intranet.sharpsir.group/itsm/mcp` + its JWKS). Override with env `RESOLVE_PERSON_TRUSTED_ISSUERS` (JSON array of `{ issuer, jwks }`).
+
+**Tenant**: an SSO user whose `tenant_id` differs from the caller's (`tenant_id` / `uoi`) returns `person: null` (same rule as `resolve-users`). `ad_users` has no tenant column — it is a single company directory.
+
+**READ-ONLY.** No auth.users writes. Matcher helper: `_shared/match-directory-person.ts`.
 
 ### `admin-ad-users` identity contract
 

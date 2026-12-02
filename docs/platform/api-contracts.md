@@ -118,7 +118,10 @@ Apps send `Authorization: Bearer <token>` with the SSO JWT obtained from the OAu
 > **Removed 2026-11-23.** The ITSM edge functions `mcp-server`, `mcp-oauth` and
 > `mcp-admin`, their tables, and the chat-identity flow below are gone. The
 > replacement is the Node server at `https://intranet.sharpsir.group/itsm/mcp`
-> ([matrix-mcp-server.md](matrix-mcp-server.md)). The steps below are historical.
+> ([matrix-mcp-server.md](matrix-mcp-server.md)). Live service-key
+> `on_behalf_of` resolves via legacy ITSM `profiles` then SSO
+> [`resolve-person`](sso-edge-functions.md#resolve-person) (primary mailbox or
+> Azure alias; no prior ITSM sign-in required). The steps below are historical.
 
 Chat agents (e.g. Claude, Cursor) call the ITSM `mcp-server` MCP endpoint as a tool
 while holding **no SSO tokens or per-user credentials**. The contract:
