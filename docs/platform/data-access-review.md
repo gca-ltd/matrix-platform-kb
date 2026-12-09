@@ -37,8 +37,11 @@ An agent must not ship any of these without the pushback protocol below:
    table (more than 30 columns, or more than 5 KB per row).
 2. Removing or raising a cap (`slice`, `limit`, `Infinity`, chunk count) to fix
    "data is missing". Narrow the work to the visible set, or page it.
-3. `Promise.all` over a list whose length depends on data. Use a bounded queue
-   (default 4 in flight per tab).
+3. One request per item over a list whose length depends on data:
+   `Promise.all`, React Query `useQueries`, or a query hook per card. Use one
+   batch read for the visible page, or a bounded queue (default 4 in flight per
+   tab). MSA's stage-gate board still sends ~100 RPCs in 4 s through
+   `useQueries` (audit DA-1, 2026-12-09).
 4. Downloading everything and filtering or sorting in the browser, then showing
    a page of it (`slice` after load).
 5. An RLS policy with a per-row subquery, a cast on an indexed key (`id::text`),
@@ -53,6 +56,13 @@ An agent must not ship any of these without the pushback protocol below:
    service-harvested cache on a user read path").
 9. `create index` without `concurrently` on a table above ~100k rows, or a
    migration that rewrites a large table in business hours.
+10. A sync job or edge function that deletes and re-inserts rows (or
+    re-uploads files) without checking whether anything changed. MSA's listing
+    mirror rewrote 20,022 of 50,118 photo rows in 24 hours this way (audit
+    DA-12). Compare first; update or skip.
+11. Switching a per-user bulkhead from shadow to enforce while normal use still
+    trips it. Count `msa_bulkhead would_reject` in the Postgres log first: on
+    2026-12-09 it was 703 in two hours, nearly all from DA-1.
 
 ## Required review
 
@@ -118,6 +128,8 @@ stays bounded: <option>. Shall I do that?"
 | Several panels needing the same rows | One in-flight-deduped read with a short TTL, invalidated by the app's own writes | `src/lib/sales/catalogRowCache.ts` (30 s, keyed by `appWriteEpoch`) |
 | Photos / children per card | Load for the visible page only, after the slice | `withHeroImages` |
 | Many id chunks | A shared limiter, 4 in flight | `withMediaSlot` in `src/lib/sales/appMedia.ts` |
+| A derived value per card (readiness, counts) | One RPC that takes the page's ids (`p_ids uuid[]`) and returns one row per id | Not built yet: MSA audit DA-1 |
+| A sync that mirrors children (photos, units) | Diff against what is stored; update changed rows, skip unchanged, delete only what disappeared | Not built yet: MSA audit DA-12 |
 | Retries | One layer: postgrest-js retry off; React Query retries an unknown error once, never overload, honours 429 `Retry-After` once | `src/lib/queryClientOptions.ts`, `disablePostgrestRetry` in `src/integrations/supabase/client.ts` |
 | One user must not exhaust the pool | Per-user concurrency bulkhead in `db_pre_request` | [`performance.md`](performance.md) § Per-user Data API bulkhead |
 | RLS that reads another table | Set-based `IN (select ...)`, helpers wrapped in `(select ...)`, no casts on indexed keys | `20261208200000_media_select_rls_perf.sql`; [`security-model.md`](security-model.md) § RLS performance |
@@ -126,7 +138,8 @@ stays bounded: <option>. Shall I do that?"
 
 - `scripts/check_unbounded_reads.mjs` in `npm run guardrails` (the pre-push hook
   runs it): whole-table `select *` on big tables, list helpers without
-  `columns`, `Promise.all(chunk(...))`, `uniqueNonEmpty(..., Infinity)`. The
+  `columns`, `Promise.all(chunk(...))`, `uniqueNonEmpty(..., Infinity)`,
+  `useQueries(`. The
   escape hatch `// unbounded-ok: <reason>` needs a reason a reviewer can check.
 - Request-budget tests against a fake backend that counts requests, bytes and
   peak concurrency (`src/test/catalogLoad/`). Removing a bound fails CI the
