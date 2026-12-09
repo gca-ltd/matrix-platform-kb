@@ -123,6 +123,7 @@ scripts/
 | CDL schema / ETL pipeline / RESO Web API | `docs/data-models/cdl-schema.md`, `docs/data-models/etl-pipeline.md`, `docs/data-models/reso-web-api.md` |
 | Auth, roles, permissions, RLS | `docs/platform/security-model.md` |
 | Serve a mirror / cache / materialised view on a **user** read path (who may see it?) | `docs/platform/security-model.md` § "Anti-pattern: a service-harvested cache on a user read path" — **read before repointing any list off its authoritative source** |
+| Any read, fan-out, retry or RLS change on a user path (lists, catalogues, photos, dashboards) — and when a user asks for the quick version | `docs/platform/data-access-review.md` — hard stops, required review with numbers, pushback protocol (INC000757) |
 | Weekly infosec audit (Advisors + Matrix SQL) | `docs/platform/security-audit-runbook.md` |
 | ES256 JWT (ADR-011), SSO/CDL Third-Party Auth (ADR-012) | `docs/architecture/decisions/` |
 | SSO Edge Function API contracts | `docs/platform/sso-edge-functions.md`, `docs/platform/api-contracts.md` |

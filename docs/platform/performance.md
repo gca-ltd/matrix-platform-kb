@@ -365,6 +365,8 @@ pay a preflight per call. Fixing the template first stops new apps inheriting it
 - Joining roster tables to listings at query time — denormalize hot fields onto `properties_published`.
 - Holding raw `pg` connections in Edge Functions — Supabase PgBouncer handles pooling.
 - Returning the full `raw jsonb` payload to public channels — `raw` is admin/audit-only.
+- `select *` of a whole App-DB table on a user path, `Promise.all` over id chunks, or removing a cap to fix "missing data" — see § Client read budget and overload (INC000757).
+- Stacked retries (supabase-js built-in + React Query), or retrying 5xx / 52x / `57014`.
 
 ## Performance regression test
 
@@ -504,6 +506,65 @@ may stream in after the primary Qobrix / App-DB data. **Do not** fold overlay
 every user, including those who never connected the overlay. Pattern: render as
 soon as primary queries resolve; merge overlay events reactively; use
 `placeholderData: keepPreviousData` so range navigation does not blank the grid.
+
+## Client read budget and overload (INC000757, 2026-12-09)
+
+MSA stopped answering on 29 Nov and 7 Dec 2026 because one catalogue view sent
+~200 concurrent Data API requests (two `select *` reads of a 3,024 x 268-column
+mirror, then one `media` request per 60 ids, all at once), and stacked retries
+multiplied them while the pool was full. Review checklist and pushback protocol:
+[`data-access-review.md`](data-access-review.md).
+
+**Client read budget (user paths, every Matrix SPA):**
+
+| Action | Budget |
+|---|---|
+| One list / catalogue page | ≤ 1 read per table, named columns, `limit`/`range`, index on the `order by` column |
+| Children per card (photos, counts) | Visible page only, ≤ 2 × page size ids per request |
+| Concurrency per tab, per child table | ≤ 4 in flight (shared limiter, not `Promise.all` over chunks) |
+| The same rows for several panels | One in-flight-deduped read, short TTL (MSA: 30 s), invalidated by the app's own writes |
+
+Measured in MSA's fake-backend reproduction (`src/test/catalogLoad/`): opening
+Listings 213 → 8 requests, peak in flight 207 → 3, 26 MB → 2.2 MB.
+
+**One retry layer.** supabase-js ≥ 2.102 retries GET/HEAD on network errors and
+520/503 up to 3 times by itself; with React Query's 3 retries on top, one failed
+read becomes up to 16 attempts during an overload. Turn the postgrest-js retry
+off (`client.rest.retry = false`; supabase-js does not forward a `db.retry`
+option) and give React Query a predicate: never retry network failures, 5xx,
+52x or `57014`; retry an unknown error once; on 429 wait for `Retry-After`,
+then retry once.
+
+**Per-user Data API bulkhead.** Supabase has no per-user Data API limit (its rate
+limits cover Auth only), so one browser can take the whole PostgREST pool (40
+on MSA). Pattern: `public.check_request()` as `pgrst.db_pre_request` takes one
+of K transaction-scoped advisory-lock slots keyed on the JWT `sub`
+(`pg_try_advisory_xact_lock(hashtext('<app>-bulkhead:'||sub), slot)`). No slot:
+shadow mode logs `WARNING <app>_bulkhead would_reject`; enforce mode raises
+`SQLSTATE 'PGRST'` with HTTP 429 and `Retry-After`. No `sub` (cron, service
+role) is never throttled; the function fails open on any error. Live cost on
+MSA ≈ 0.7 ms per request; slots release at commit, nothing is written. Roll out
+in shadow mode, read the would-reject counts per user from the Postgres log,
+set K above the legitimate peak, then enforce. A per-user override table lets
+support brake one user instead of signing them out. Reference:
+`matrix-sa-staging-main/supabase/migrations/20261208200200_request_bulkhead.sql`
+(Stripe concurrent-requests limiter; AWS "Fairness in multi-tenant systems";
+Google SRE "Handling overload").
+
+**`pg_plan_filter` is not a per-request tool on Supabase.** Measured 2026-12-08:
+`set_config('plan_filter.statement_cost_limit')` is refused even in a
+`SECURITY DEFINER` function owned by `postgres`, and a role-level setting on
+`authenticated` breaks every PostgREST request (superuser-context GUC). The
+incident's planner costs (520–905) also matched normal catalogue reads, so a
+cost ceiling could not have told them apart.
+
+**Timeouts.** `statement_timeout` caps execution, not time queued for a
+connection, so it does not protect the pool; the bulkhead does. MSA keeps
+`authenticated` at 8 s and adds `idle_in_transaction_session_timeout = 15s`.
+
+**Do not** raise the pool, compute, Max Rows or `statement_timeout` as the fix
+for slowness (Supabase "Connection management": keep the PostgREST pool ≤ 40 %
+of `max_connections`); fix the queries first.
 
 ## Matrix MLS inventory — trigger-maintained table (2026-10-24)
 

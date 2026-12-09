@@ -463,6 +463,31 @@ From `matrix-apps-template-2-1/supabase/migrations/003_data_model_template.sql` 
 | **D** | Admin-only tables (audit, configuration) | Full CRUD restricted to `org_admin` / `system_admin` |
 | **E** | System tables (cross-tenant) | Cross-tenant access for `system_admin` only |
 
+### RLS performance rules (INC000757, 2026-12-09)
+
+A policy is reviewed for cost as well as for who sees what. MSA's
+`media_select` was correct about visibility but evaluated a per-row `EXISTS`
+with `p.id::text` for every photo row; rebuilt set-based with identical
+visibility (verified row-for-row: 48,344 photos for a broker, 49,988 for a
+Global Admin) it went 20.4 → 10.8 ms (broker) and 37.4 → 11.0 ms (Global Admin)
+per 56-id request. Rules:
+
+- Wrap every helper in `(select ...)` — `(select get_current_tenant_id())` — so
+  it is evaluated once per statement, not per row (advisor lint
+  `auth_rls_initplan`).
+- Prefer `col IN (select id from other where <visible>)` to a per-row `EXISTS`
+  correlated on the outer row.
+- Never cast an indexed key in a policy (`p.id::text = related_id`); cast the
+  other side, or store the key in the matching type.
+- Index every column the policy filters on.
+- Before merging: `get_advisors performance` shows no new lint, and `EXPLAIN
+  (ANALYZE)` of the main read runs as `authenticated` with real claims inside a
+  rolled-back transaction, before and after, with a visibility-parity check.
+  Record both numbers in the migration header.
+
+Checklist: [`data-access-review.md`](data-access-review.md). Supabase:
+[RLS performance recommendations](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
 ### Pattern B (most common) — scope-aware SELECT
 
 This is the workhorse pattern used for any table where record ownership matters:
