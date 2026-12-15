@@ -1,7 +1,7 @@
 # Seller-side process (Matrix MLS)
 
 Canonical process, intake gates and Create with AI behaviour live in the Matrix MLS
-repo: [`gca-ltd/matrix-mls` `docs/business-processes/seller-side-process.md`](https://github.com/gca-ltd/matrix-mls/blob/main/docs/business-processes/seller-side-process.md).
+repo: [`gca-ltd/matrix-atlas-mls` `docs/business-processes/seller-side-process.md`](https://github.com/gca-ltd/matrix-atlas-mls/blob/main/docs/business-processes/seller-side-process.md).
 
 Platform decisions that amend it:
 

@@ -60,7 +60,7 @@ This is **not** a contradiction of the `brand-network` / `dash` row above for CD
 
 ### Developments and units (Matrix MLS)
 
-Matrix MLS (`gca-ltd/matrix-mls`, app DB `wckwfbbqiupvallmhqbu`) keeps new-build inventory on the same `listings` row as a resale property.
+Atlas MLS (`gca-ltd/matrix-atlas-mls`, app DB `wckwfbbqiupvallmhqbu`) keeps new-build inventory on the same `listings` row as a resale property.
 
 - A **development** is a project (`developments`).
 - A **unit** is a `listings` row with `development_id` set. It is not a second, thinner table. Photos, the Qobrix field set, publishing, the listing agreement and history stay on that row.
@@ -71,7 +71,7 @@ Matrix MLS (`gca-ltd/matrix-mls`, app DB `wckwfbbqiupvallmhqbu`) keeps new-build
 
 Column names on `listings` stay the Qobrix names already stored there (`unit_number`, `floor_number`, `construction_stage`). That is the same divergence as [app-catalog.md](../platform/app-catalog.md): this app matches MSA's Qobrix columns while Qobrix is still the Cyprus source. `hold_expires_at`, `buyer_name` and the inherit switches are lifecycle columns, not RESO fields and not Qobrix fields.
 
-Qobrix itself stays `legacy-internal` and is sunsetting. Bulk inventory and seller-side CRM mirrors land in MLS App DB via the Python loader in `gca-ltd/matrix-mls` `sync/` (Dagster OSS, one-way). **Client contact PII is not stored in MLS** (ADR-002): scrubbed `qobrix_raw` keeps `{id, ref, kind}` stubs; the UI reads client details from MSA under the user's RLS. Developer companies and staff are stored in `developers` / `developer_contacts`. CRM mirror tables (`qobrix_contracts`, `qobrix_opportunities`, …) are admin-only; live Welcome Team seller intake stays on MSA (`useMsaSellerLeads`). Listing/project **owner** in MLS means our broker (Key Holder, then comma-separated project-name broker). MSA App DB is read-only for owner→SSO map, key-holder aliases, and intake dedup — no writes. Per-record copy/refresh still uses the `qobrix-sync` edge function until cutover parity. A Qobrix property that belongs to a project is written as a listing with `development_id`, and `inherit_project_media` maps to `inherit_media`.
+Qobrix itself stays `legacy-internal` and is sunsetting. Bulk inventory and seller-side CRM mirrors land in MLS App DB via the Python loader in `gca-ltd/matrix-atlas-mls` `sync/` (Dagster OSS, one-way) — Atlas calls this capability **Source sync**, with Qobrix as its first connector. **Client contact PII is not stored in MLS** (ADR-002): scrubbed `qobrix_raw` keeps `{id, ref, kind}` stubs; the UI reads client details from MSA under the user's RLS. Developer companies and staff are stored in `developers` / `developer_contacts`. CRM mirror tables (`qobrix_contracts`, `qobrix_opportunities`, …) are admin-only; live Welcome Team seller intake stays on MSA (`useMsaSellerLeads`). Listing/project **owner** in MLS means our broker (Key Holder, then comma-separated project-name broker). MSA App DB is read-only for owner→SSO map, key-holder aliases, and intake dedup — no writes. Per-record copy/refresh still uses the `qobrix-sync` edge function until cutover parity. A Qobrix property that belongs to a project is written as a listing with `development_id`, and `inherit_project_media` maps to `inherit_media`.
 
 For internally-sourced listings, RESO's `StandardStatus` covers public-facing states only (`Active`, `Pending`, `Closed`, `Withdrawn`). The internal workflow needs additional pre-publish stages, so we keep both:
 

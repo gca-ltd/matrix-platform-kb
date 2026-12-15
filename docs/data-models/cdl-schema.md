@@ -315,7 +315,7 @@ In order (see `matrix-platform-foundation/supabase/cdl/migrations/`):
   - `functions/{reso-import,field-mapping-apply,listing-merge,media-import,listing-publish,mls-sync,mls-sync-orchestrator,listings-search,reso-dd-descriptions,cdl-write,cdl-contacts-read,cdl-contact-listings-read,cdl-engagement-read,cdl-read}/`
   - `config.toml` — every EF registered with `verify_jwt = false`
   - `README.md` — operational doc + smoke tests
-- Atlas consumer: `matrix-atlas-mls` at `/home/bitnami/matrix-atlas-mls` (sidebar groups `Overview` / `Application` / `MLS Sync` / `Administration`)
+- Atlas consumer: `matrix-atlas-mls` (archived as `sharpsir-group/matrix-atlas-mls-superseded`, local copy `/home/bitnami/matrix-atlas-mls-superseded`; `/mls/` now redirects to the live Atlas MLS at `/mls-staging-main/`) (sidebar groups `Overview` / `Application` / `MLS Sync` / `Administration`)
 - Original monolith source: `cy-web-2v0/supabase/functions/mls-sync` at `/home/bitnami/cy-web-2v0/supabase/functions/mls-sync` (the cy-web project keeps it as a legacy fallback; the canonical version is the CDL-hosted port)
 
 ## Phase 1 expansion — Full RESO ingestion + Dash projection (Apr 2026)

@@ -16,7 +16,7 @@ Authorized agents: you **may** read and use this knowledge base solely to assist
 
 ## Platform Identity
 
-**Sharp Matrix** is the **technology platform** powering **Sharp SIR** (Sharp Sotheby's International Realty), a luxury real estate brokerage and SIR-network affiliate currently operating in **Cyprus**, **Hungary**, and **Kazakhstan** (more markets planned). Four module families share the CDL: **CRM** (`matrix-pipeline`, `matrix-comms`, `matrix-client-connect`), **FM** (financial-entries, commissions, deal closings), **HR** (`matrix-hrms`), **MLS** (`gca-ltd/matrix-mls`, formerly `matrix-atlas-mls`, plus `matrix-mls-2-0`, `matrix-cy-website`).
+**Sharp Matrix** is the **technology platform** powering **Sharp SIR** (Sharp Sotheby's International Realty), a luxury real estate brokerage and SIR-network affiliate currently operating in **Cyprus**, **Hungary**, and **Kazakhstan** (more markets planned). Four module families share the CDL: **CRM** (`matrix-pipeline`, `matrix-comms`, `matrix-client-connect`), **FM** (financial-entries, commissions, deal closings), **HR** (`matrix-hrms`), **MLS** (Atlas MLS, `gca-ltd/matrix-atlas-mls` — renamed from `gca-ltd/matrix-mls` on 2026-12-15; the older `sharpsir-group/matrix-atlas-mls` is archived as `matrix-atlas-mls-superseded` — plus `matrix-mls-2-0`, `matrix-cy-website`).
 
 **Built with**: Lovable + Supabase (CDL / system of record) + Databricks (DWH / ETL).
 **Practical data model**: RESO DD 2.0 in storage (snake_case canonical names); Dash names projected via `v_dash_*` views.
