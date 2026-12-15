@@ -6,6 +6,8 @@
 > **Role in Sharp Matrix**: Qobrix is the **legacy CRM** Sharp SIR currently uses for **Cyprus** listings. Today it is exposed to the CDL via the `mls.sharpsir.group` RESO Web API projection and ingested by `mls-sync` (CDL `mls_sources.kind = 'legacy-internal'`, `is_sunsetting = true`).
 >
 > **Decommission status**: Qobrix is being **decommissioned as the MLS source** once Atlas (`matrix-atlas-mls`) and `matrix-pipeline` CRM cover Cyprus listing creation. New listings authored in Atlas / `matrix-pipeline` use `source_id = matrix-internal` (`kind = 'internal'`); the `qobrix` source row will get `sunset_at` set at cutover. RESO DD 2.0 remains the canonical data layer — Qobrix is a migration source, not a permanent contract.
+>
+> **Atlas bulk sync (operations):** the one-way Qobrix → Atlas MLS copy lives in `gca-ltd/matrix-mls` `sync/`, paced 0.5 req/s during Cyprus business hours and 2 req/s otherwise, with the heavy passes (full re-read, reconcile, media sweep) in the deep night. Contract and schedule: that repo's `docs/architecture/ADR-001-qobrix-mls-sync.md` and `sync/README.md`. MLS writes only; client contacts stay out of MLS (ADR-002 there).
 
 > **Field-by-field mapping to RESO DD lives in [`source-mappings/wiki/agent-docs/by_source/qobrix.md`](source-mappings/wiki/agent-docs/by_source/qobrix.md).**
 > That page is auto-generated from `raw/qobrix/qobrix_openapi.yaml` + the curated
