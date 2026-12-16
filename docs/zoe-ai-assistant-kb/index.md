@@ -34,7 +34,7 @@ Help support analysts and IT staff with:
 | [platform-overview.md](platform-overview.md) | What is Sharp Matrix, all apps at a glance, getting started, cross-app troubleshooting, incident reporting, glossary |
 | [portal.md](portal.md) | Agency Portal — dashboard, app launcher, stats, AI Advisor, Quick Access |
 | [client-connect.md](client-connect.md) | Client Connect — registration, verification, MLS duplicates, approval workflow |
-| [meeting-hub.md](meeting-hub.md) | Meeting Hub — appointments, 4 meeting types, analytics, reports |
+| [meeting-hub.md](meeting-hub.md) | Meeting Hub — retired 2026-12-16 (SR000772); old reports remain, new reports are refused |
 | [comms.md](comms.md) | Matrix Comms — WhatsApp messaging, conversations, templates, campaigns, AI replies |
 | [pipeline.md](pipeline.md) | Matrix Pipeline — leads, deal pipeline, contacts, MLS data, M365 email/calendar, call center |
 | [hrms.md](hrms.md) | Matrix HR Management — employee directory, vacations, onboarding/offboarding, performance, documents |

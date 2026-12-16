@@ -21,8 +21,8 @@ The platform is accessed through a web browser. There is nothing to install — 
 | App | URL Path | What It Does | Who Uses It |
 |-----|----------|-------------|-------------|
 | **Agency Portal** | `/agency-portal/` | Home dashboard, app launcher, AI Advisor, stats | Everyone |
-| **Client Connect** | `/client-connect/` | Register and verify new clients | Brokers, Contact Center, Sales Managers |
-| **Meeting Hub** | `/meeting-hub/` | Record and manage appointments | Brokers, Sales Managers |
+| **Client Connect** | `/client-connect/` | Register a new seller and review the queue. New buyer, tenant, and landlord registrations are refused (SR000772) | Brokers, Contact Center, Sales Managers |
+| **Meeting Hub** | `/meeting-hub/` | Retired 2026-12-16 (SR000772). Not on the launcher. Old reports remain; new reports are refused | — |
 | **Matrix Communications** | `/comms/` | WhatsApp Business messaging, campaigns | Brokers, Marketing, Sales |
 | **Matrix Pipeline** | `/matrix-pipeline/` | Leads, deals, contacts, MLS data, email/calendar | Brokers, Sales Managers, Call Center |
 | **HRMS** | `/matrix-hr-management/` | Employee records, vacations, onboarding, performance | All Employees, HR, Managers |

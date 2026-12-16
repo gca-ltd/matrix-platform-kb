@@ -2,14 +2,14 @@
 
 > **App name:** Client Connect
 > **URL:** [https://intranet.sharpsir.group/client-connect/](https://intranet.sharpsir.group/client-connect/)
-> **Purpose:** Register new real-estate clients, verify their data, and manage the approval pipeline.
+> **Purpose:** Register a new seller, then verify the registration. Since 2026-12-16 (SR000772) a new buyer, tenant, or landlord registration is refused. Registrations already in the queue can still be reviewed.
 > **Users:** Brokers, Contact Center (MLS Staff), Sales Managers (Office Managers), Admins.
 
 ---
 
 ## What Is Client Connect?
 
-Client Connect is the client registration and verification app for Sharp Sotheby's International Realty. Brokers use it to register new buyer, seller, tenant, or landlord leads. The Contact Center reviews registrations, checks for duplicates against the MLS database, and approves or returns them. Sales Managers handle flagged or escalated cases.
+Client Connect is the client registration and verification app for Sharp Sotheby's International Realty. Brokers use it to register a new seller. A new buyer, tenant, or landlord registration is refused. Registrations already submitted can still be reviewed. The Contact Center reviews registrations, checks for duplicates against the MLS database, and approves or returns them. Sales Managers handle flagged or escalated cases.
 
 ---
 
@@ -44,7 +44,7 @@ If you have never logged in before, your account must first be created by an Adm
    - **First Name** (required)
    - **Phone** (required — minimum 8 digits; 10 for Russian numbers). Phone numbers are automatically normalized (spaces, dashes, and parentheses removed) before saving to ensure accurate duplicate checking.
    - **Lead Source** (required — how the lead was obtained: Broker, Agent, Marketing, or Other; if Agent, Marketing, or Other is selected, additional details are required)
-   - **Client Intent** (required — select at least one: Buyer, Seller, Tenant, Landlord)
+   - **Client Intent** (required — Seller only for a new registration. Buyer, Tenant, and Landlord are refused.)
 3. Optionally fill in: Last Name, Organisation, Email, Budget range, Rent Budget, Notes.
 4. Click **Submit Client**.
 5. The registration appears in the Contact Center queue with status **Pending**.

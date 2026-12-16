@@ -120,13 +120,13 @@ Seven apps are reserved for the **`CORE Team`** role and are intentionally hidde
 
 ### Universal apps (available to all roles)
 
-Four apps are backfilled into **every** role's `apps_allowed` so they stay broadly available. The Portal keeps `show_in_portal=false` (it is the launcher itself, never a tile) but is retained in `apps_allowed` for completeness:
+Portal, New Client Registration, and ITSM 2.1 stay broadly available. The Portal keeps `show_in_portal=false` (it is the launcher itself, never a tile) but is retained in `apps_allowed` for completeness. Appointment Reports was removed from every role on 2026-12-16 (SR000772); its tile is off and new reports are rejected. Rollback: `matrix-platform-foundation/supabase/sso/rollbacks/sr000772_retire_appointment_reports.sql`.
 
 | App | OAuth `client_id` | Tile? |
 |---|---|---|
 | Sharp Matrix Portal | `sharp-matrix-vm-sso-v2-3645cb7d428fbcbc` | No (launcher) |
 | New Client Registration | `matrix-client-connect-vm-sso-v1-1c1de280d958ddbe` | Yes |
-| Appointment Reports | `matrix-meeting-hub-vm-sso-v1-bac504231b61ad12` | Yes |
+| Appointment Reports | `matrix-meeting-hub-vm-sso-v1-bac504231b61ad12` | No (retired 2026-12-16, SR000772) |
 | IT Service & Asset Management (ITSM 2.1) | `n~~I~WvqoL3FuQ_nj~G6LClHKED1HsDK` | Yes |
 
 > **2026-06-19:** ITSM 2.1 was promoted from CORE-exclusive to universal (available to all users) — supersedes the CORE-exclusive grant in `20260609101500_core_team_itsm_and_analytics_visibility.sql`. See `20260619140000_itsm_universal_app_access.sql`.
@@ -179,19 +179,19 @@ Four apps are backfilled into **every** role's `apps_allowed` so they stay broad
 **Users**: Brokers, Contact Center (MLS Staff), Sales Managers
 **URL**: `/client-connect/`
 **Key Features**:
-- Register new buyer, seller, tenant, and landlord leads
+- Register a new seller. New buyer, tenant, and landlord registrations are refused (SR000772, 2026-12-16). Registrations already in the review queue can still be checked and updated.
 - Multi-step registration with role-specific forms
 - MLS duplicate detection and deduplication
 - Client verification and approval pipeline (Draft → Verified → Approved)
 - RFI (Request for Information) workflow
 - Role-based data visibility (self → team → global)
 
-### Meeting Hub (Meeting Registration)
-**Status**: Done
-**Users**: Brokers, Sales Managers
+### Meeting Hub (Appointment Reports)
+**Status**: Retired 2026-12-16 (SR000772). The portal tile is off. New appointments and new contacts from this app are rejected. Existing appointments stay in the database and the page at `/meeting-hub/` still opens for reading. The sites under `htdocs/meeting-hub` and `htdocs/client-connect` were not republished.
+**Users**: Was brokers and sales managers
 **URL**: `/meeting-hub/`
 **Key Features**:
-- Record and manage appointments (buyer, seller, tenant, landlord)
+- Historical appointments (buyer, seller, tenant, landlord) remain stored
 - Four meeting types with dedicated forms
 - Meeting analytics and reporting
 - Calendar integration

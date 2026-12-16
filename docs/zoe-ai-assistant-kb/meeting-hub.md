@@ -1,9 +1,11 @@
 # Sharp Matrix Meeting Hub — 1st Line Support Knowledge Base
 
+> **Status (2026-12-16, SR000772):** Appointment Reports is retired. It is no longer on the intranet launcher. Do not tell anyone to create, edit, or submit a report. A new report is rejected. Reports already saved are kept. The old address still opens for reading: [https://intranet.sharpsir.group/meeting-hub/](https://intranet.sharpsir.group/meeting-hub/). Sellers are registered in New Client Registration.
+
 > **App name:** Meeting Hub (Appointment Reports)
 > **URL:** [https://intranet.sharpsir.group/meeting-hub/](https://intranet.sharpsir.group/meeting-hub/)
-> **Purpose:** Record, manage, and analyze buyer, seller, tenant, and landlord appointments.
-> **Users:** Brokers/Agents, Sales Managers (Office Managers), Contact Center (MLS Staff), Admins.
+> **Purpose:** Historical appointment reports. New reports are not accepted.
+> **Users:** Was brokers, sales managers, contact center, and admins.
 
 ---
 
@@ -14,6 +16,8 @@ Meeting Hub is the appointment reporting app for Sharp Sotheby's International R
 ---
 
 ## How to Access Meeting Hub
+
+The app is no longer on the intranet home page. New reports cannot be saved. The steps below describe the retired screen, for someone who already has a bookmark and needs to look at an old report.
 
 1. Open your browser and go to [https://intranet.sharpsir.group/meeting-hub/](https://intranet.sharpsir.group/meeting-hub/).
 2. You will be redirected to the Sharp Matrix SSO login page.
