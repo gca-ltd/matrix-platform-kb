@@ -142,7 +142,7 @@ RAG-optimized support documentation for the Zoe AI assistant — 1st line suppor
 | [zoe-ai-assistant-kb/index.md](zoe-ai-assistant-kb/index.md) | Zoe AI KB index — purpose, audience, document list |
 | [zoe-ai-assistant-kb/platform-overview.md](zoe-ai-assistant-kb/platform-overview.md) | Platform overview for users — all apps, getting started, cross-app troubleshooting, incident guide, glossary |
 | [zoe-ai-assistant-kb/portal.md](zoe-ai-assistant-kb/portal.md) | Agency Portal — dashboard, app launcher, AI Advisor, stats, Quick Access |
-| [zoe-ai-assistant-kb/client-connect.md](zoe-ai-assistant-kb/client-connect.md) | Client Connect — new registrations are sellers only (SR000772); the existing queue is still reviewed |
+| [zoe-ai-assistant-kb/client-connect.md](zoe-ai-assistant-kb/client-connect.md) | Client Connect — registration of buyer, seller, tenant, and landlord leads, verification, MLS duplicate check, approval workflow |
 | [zoe-ai-assistant-kb/meeting-hub.md](zoe-ai-assistant-kb/meeting-hub.md) | Meeting Hub — retired 2026-12-16 (SR000772); old reports remain, new reports are refused |
 | [zoe-ai-assistant-kb/comms.md](zoe-ai-assistant-kb/comms.md) | Matrix Comms — WhatsApp messaging, conversations, templates, campaigns, AI replies |
 | [zoe-ai-assistant-kb/pipeline.md](zoe-ai-assistant-kb/pipeline.md) | Matrix Pipeline — leads, deal pipeline, contacts, MLS data, M365 email/calendar, call center |

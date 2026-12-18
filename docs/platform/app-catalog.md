@@ -179,7 +179,7 @@ Portal, New Client Registration, and ITSM 2.1 stay broadly available. The Portal
 **Users**: Brokers, Contact Center (MLS Staff), Sales Managers
 **URL**: `/client-connect/`
 **Key Features**:
-- Register a new seller. New buyer, tenant, and landlord registrations are refused (SR000772, 2026-12-16). Registrations already in the review queue can still be checked and updated.
+- Register new buyer, seller, tenant, and landlord leads. The seller-only limit from 16 December 2026 was lifted on 18 December: marketing registers the other lead types here. Appointment Reports stays closed.
 - Multi-step registration with role-specific forms
 - MLS duplicate detection and deduplication
 - Client verification and approval pipeline (Draft → Verified → Approved)

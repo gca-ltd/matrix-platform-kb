@@ -71,7 +71,7 @@ Zoe's knowledge base lives in [`docs/zoe-ai-assistant-kb/`](docs/zoe-ai-assistan
 | Document | Covers |
 |---|---|
 | [platform-overview.md](docs/zoe-ai-assistant-kb/platform-overview.md) | All apps at a glance, getting started, cross-app troubleshooting |
-| [client-connect.md](docs/zoe-ai-assistant-kb/client-connect.md) | New seller registration, verification, MLS duplicates, approval workflow |
+| [client-connect.md](docs/zoe-ai-assistant-kb/client-connect.md) | Client registration, verification, MLS duplicates, approval workflow |
 | [pipeline.md](docs/zoe-ai-assistant-kb/pipeline.md) | Leads, deal pipeline, contacts, MLS data, M365 email/calendar |
 | [comms.md](docs/zoe-ai-assistant-kb/comms.md) | WhatsApp messaging, templates, campaigns, AI replies |
 | [hrms.md](docs/zoe-ai-assistant-kb/hrms.md) | Employee directory, vacations, onboarding/offboarding, performance |

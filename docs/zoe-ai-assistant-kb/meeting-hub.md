@@ -1,6 +1,6 @@
 # Sharp Matrix Meeting Hub — 1st Line Support Knowledge Base
 
-> **Status (2026-12-16, SR000772):** Appointment Reports is retired. It is no longer on the intranet launcher. Do not tell anyone to create, edit, or submit a report. A new report is rejected. Reports already saved are kept. The old address still opens for reading: [https://intranet.sharpsir.group/meeting-hub/](https://intranet.sharpsir.group/meeting-hub/). Sellers are registered in New Client Registration.
+> **Status (2026-12-16, SR000772):** Appointment Reports is retired. It is no longer on the intranet launcher. Do not tell anyone to create, edit, or submit a report. A new report is rejected. Reports already saved are kept. The old address still opens for reading: [https://intranet.sharpsir.group/meeting-hub/](https://intranet.sharpsir.group/meeting-hub/). New clients of every type are registered in New Client Registration.
 
 > **App name:** Meeting Hub (Appointment Reports)
 > **URL:** [https://intranet.sharpsir.group/meeting-hub/](https://intranet.sharpsir.group/meeting-hub/)
